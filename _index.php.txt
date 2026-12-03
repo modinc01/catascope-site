@@ -111,7 +111,7 @@ $sendLicenseMail = function (array $lic, string $plan, ?string $to = null) use (
    （手動で設定する場合: ツールバーの CataScope アイコン → 設定 → 「ライセンスキー」に上記キーを貼り付け）
 
 【ご契約の確認・解約】
-ツールバーの CataScope アイコン → 「ご契約・解約」→「契約を管理・解約する」からいつでも手続きできます。
+ツールバーの CataScope アイコン → 「ご契約・解約」→「解約する」からいつでも手続きできます。
 （拡張を入れていない場合は、このメールに「解約希望」とご返信ください）
 
 ご不明点は support@luxroute.net まで。
@@ -315,6 +315,86 @@ try {
     $r = json_decode((string)curl_exec($ch), true) ?: []; curl_close($ch);
     if (empty($r['url'])) { error_log('[billing portal] ' . ($r['error']['message'] ?? 'no response')); json(['error' => 'portal_failed'], 502); }
     json(['url' => $r['url']]);
+  }
+
+  // ---- 解約フロー（解約理由 → 継続オファー → 解約予約）。拡張の設定画面「解約する」から呼ばれる ----
+  // オファー内容は data/cancel-offer.json（管理ページ admin-offer.html から編集）。受付ログは data/cancellations.jsonl
+  $offerFile = DATA_DIR . '/cancel-offer.json'; $cancelLog = DATA_DIR . '/cancellations.jsonl';
+  $offerDefaults = ['enabled' => true, 'percentOff' => 80, 'duration' => 'once', 'months' => 3, 'oncePerCustomer' => true, 'couponId' => '',
+    'title' => '解約の前に、特別なご提案です', 'lines' => ['このまま続けていただける場合、ご利用料金を割引いたします。', '割引を使わずに解約することもできます。']];
+  $loadOffer = fn(): array => array_merge($offerDefaults, is_file($offerFile) ? (json_decode((string)file_get_contents($offerFile), true) ?: []) : []);
+  $saveOffer = function (array $c) use ($offerFile): void { file_put_contents($offerFile, json_encode($c, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE), LOCK_EX); };
+  $stripe = function (string $verb, string $p, array $params = []): array {
+    $ch = curl_init("https://api.stripe.com/v1/$p");
+    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_USERPWD => env('STRIPE_SECRET_KEY', '') . ':', CURLOPT_TIMEOUT => 20] + ($verb === 'POST' ? [CURLOPT_POST => true, CURLOPT_POSTFIELDS => http_build_query($params)] : []));
+    $r = json_decode((string)curl_exec($ch), true) ?: ['error' => ['message' => 'no response']]; curl_close($ch); return $r;
+  };
+  $durationLabel = fn(array $c): string => ['once' => '次回のお支払い1回分', 'repeating' => $c['months'] . 'か月間', 'forever' => 'ご契約中ずっと'][$c['duration']] ?? '';
+  // Stripe クーポンが未作成なら作る（条件を変えたら couponId を空にして作り直す）
+  $ensureCoupon = function (array $c) use ($stripe, $saveOffer): array {
+    if ($c['couponId'] !== '' || !env('STRIPE_SECRET_KEY')) return $c;
+    $r = $stripe('POST', 'coupons', ['percent_off' => $c['percentOff'], 'duration' => $c['duration'], 'name' => "CataScope 継続オファー {$c['percentOff']}%OFF"] + ($c['duration'] === 'repeating' ? ['duration_in_months' => $c['months']] : []));
+    if (!empty($r['id'])) { $c['couponId'] = $r['id']; $saveOffer($c); } else error_log('[cancel offer coupon] ' . ($r['error']['message'] ?? ''));
+    return $c;
+  };
+  $offerFor = function (array $lic) use ($loadOffer, $durationLabel): ?array {
+    $c = $loadOffer();
+    if (empty($c['enabled']) || empty($lic['stripeSubscriptionId']) || empty($lic['active'])) return null;
+    if (!empty($c['oncePerCustomer']) && !empty($lic['offerAcceptedAt'])) return null;
+    return ['percentOff' => $c['percentOff'], 'title' => $c['title'], 'lines' => $c['lines'], 'durationLabel' => $durationLabel($c)];
+  };
+
+  if ($path === '/api/cancel/offer' && $method === 'GET') { [$lic] = $auth(null); json(['offer' => $offerFor($lic)]); }
+
+  if ($path === '/api/cancel' && $method === 'POST') {
+    [$lic] = $auth(null); $b = body();
+    $action = ($b['action'] ?? '') === 'accept_offer' ? 'accept_offer' : 'cancel';
+    $reason = mb_substr(trim((string)($b['reason'] ?? '')), 0, 60); $detail = mb_substr(trim((string)($b['detail'] ?? '')), 0, 1000);
+    if ($reason === '') json(['error' => 'reason_required'], 400);
+    $sub = $lic['stripeSubscriptionId'] ?? null; $result = 'manual'; $endsAt = null;
+    if ($action === 'accept_offer') {
+      if (!$offerFor($lic)) json(['error' => 'offer_unavailable'], 409);
+      $c = $ensureCoupon($loadOffer());
+      if ($c['couponId'] === '') json(['error' => 'offer_failed'], 502);
+      $r = $stripe('POST', "subscriptions/$sub", ['discounts' => [['coupon' => $c['couponId']]], 'cancel_at_period_end' => 'false']);
+      if (empty($r['id'])) { error_log('[cancel offer apply] ' . ($r['error']['message'] ?? '')); json(['error' => 'offer_failed'], 502); }
+      updateLicense($lic['key'], ['offerAcceptedAt' => nowIso(), 'offerPercentOff' => $c['percentOff']]); $result = 'offer_applied';
+    } elseif ($sub && env('STRIPE_SECRET_KEY')) {
+      $r = $stripe('POST', "subscriptions/$sub", ['cancel_at_period_end' => 'true']);
+      if (empty($r['id'])) { error_log('[cancel] ' . ($r['error']['message'] ?? '')); json(['error' => 'cancel_failed'], 502); }
+      $end = $r['cancel_at'] ?? ($r['trial_end'] ?? null); $endsAt = $end ? gmdate('Y-m-d\TH:i:s\Z', (int)$end) : null;
+      updateLicense($lic['key'], ['cancelRequestedAt' => nowIso()]); $result = 'cancel_scheduled';
+    }
+    $row = ['at' => nowIso(), 'key' => $lic['key'], 'email' => $lic['email'] ?? null, 'plan' => $lic['plan'] ?? null, 'reason' => $reason, 'detail' => $detail, 'action' => $action, 'result' => $result, 'endsAt' => $endsAt];
+    file_put_contents($cancelLog, json_encode($row, JSON_UNESCAPED_UNICODE) . "\n", FILE_APPEND | LOCK_EX);
+    if ($from = env('LICENSE_MAIL_FROM')) {
+      $label = ['offer_applied' => '割引オファーで継続', 'cancel_scheduled' => '解約予約（期間終了時に解約）', 'manual' => '解約希望（Stripe 契約なし・手動対応が必要）'][$result];
+      @mail(env('CANCEL_NOTIFY_TO', $from), mb_encode_mimeheader("【CataScope】{$label}: " . ($lic['email'] ?? $lic['key']), 'UTF-8'),
+        "結果: {$label}\nライセンスキー: {$lic['key']}\nメール: " . ($lic['email'] ?? '-') . "\nプラン: " . ($lic['plan'] ?? '-') . "\n理由: {$reason}\n詳細: {$detail}\n利用終了予定: " . ($endsAt ?? '-'),
+        "From: $from\r\nContent-Type: text/plain; charset=UTF-8", '-f ' . $from);
+    }
+    json(['ok' => true, 'result' => $result, 'endsAt' => $endsAt]);
+  }
+
+  // 管理: オファーの設定と解約理由の一覧（admin-offer.html から利用）
+  if ($path === '/admin/cancel-offer' && $method === 'GET') { $admin(); json($loadOffer()); }
+  if ($path === '/admin/cancel-offer' && $method === 'POST') {
+    $admin(); $b = body(); $old = $loadOffer(); $c = $old;
+    if (isset($b['enabled'])) $c['enabled'] = (bool)$b['enabled'];
+    if (isset($b['oncePerCustomer'])) $c['oncePerCustomer'] = (bool)$b['oncePerCustomer'];
+    if (isset($b['percentOff'])) $c['percentOff'] = max(1, min(100, (int)$b['percentOff']));
+    if (isset($b['duration']) && in_array($b['duration'], ['once', 'repeating', 'forever'], true)) $c['duration'] = $b['duration'];
+    if (isset($b['months'])) $c['months'] = max(1, min(36, (int)$b['months']));
+    if (isset($b['title'])) $c['title'] = mb_substr(trim((string)$b['title']), 0, 80);
+    if (isset($b['lines']) && is_array($b['lines'])) $c['lines'] = array_values(array_filter(array_map(fn($l) => mb_substr(trim((string)$l), 0, 200), array_slice($b['lines'], 0, 6)), fn($l) => $l !== ''));
+    if ([$c['percentOff'], $c['duration'], $c['months']] !== [$old['percentOff'], $old['duration'], $old['months']]) $c['couponId'] = '';
+    $saveOffer($c); if ($c['enabled']) $c = $ensureCoupon($c);
+    json($c);
+  }
+  if ($path === '/admin/cancellations' && $method === 'GET') {
+    $admin(); $rows = [];
+    foreach (is_file($cancelLog) ? array_slice(file($cancelLog, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: [], -500) : [] as $l) { $j = json_decode($l, true); if (is_array($j)) $rows[] = $j; }
+    json(['rows' => array_reverse($rows)]);
   }
 
   if ($path === '/webhook/stripe' && $method === 'POST') {

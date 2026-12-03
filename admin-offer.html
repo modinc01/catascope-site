@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>CataScope 管理 — 解約オファー</title>
+<style>
+:root{color-scheme:light dark;--line:#D2D9E1;--muted:#565B60;--primary:#0033FF;--soft:#F5F5F6;--pos:#0B7A3B;--neg:#C1272D}
+@media (prefers-color-scheme:dark){:root{--line:#2B3147;--muted:#A3A9BA;--primary:#6B86FF;--soft:#1F2436;--pos:#5CCB8C;--neg:#F08A8A}}
+*{box-sizing:border-box}body{font-family:-apple-system,"Hiragino Sans","Noto Sans JP",sans-serif;max-width:860px;margin:28px auto 60px;padding:0 16px;font-size:14px;line-height:1.6}
+h1{font-size:19px;margin:0 0 4px}h2{font-size:15px;margin:0 0 8px}p.d{margin:0 0 10px;color:var(--muted);font-size:12px}
+section{border:1px solid var(--line);border-radius:10px;padding:16px;margin-top:16px}
+label{display:block;font-weight:600;font-size:13px;margin:12px 0 4px}
+input[type=text],input[type=password],input[type=number],select,textarea{width:100%;font:inherit;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:transparent;color:inherit}
+.chk{display:flex;gap:8px;align-items:center;font-weight:600}.chk input{width:auto}
+.row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}@media(max-width:600px){.row{grid-template-columns:1fr}}
+button{font:inherit;font-weight:700;padding:9px 18px;border-radius:6px;border:0;background:var(--primary);color:#fff;cursor:pointer}button.sub{background:transparent;color:var(--primary);border:1px solid var(--primary)}
+.acts{display:flex;gap:10px;align-items:center;margin-top:14px;flex-wrap:wrap}
+#msg{font-size:13px}.ok{color:var(--pos)}.ng{color:var(--neg)}
+.kpi{display:flex;gap:10px;flex-wrap:wrap;margin:6px 0 12px}.kpi div{background:var(--soft);border-radius:8px;padding:8px 14px}.kpi b{display:block;font-size:20px}.kpi span{font-size:12px;color:var(--muted)}
+table{width:100%;border-collapse:collapse;font-size:12px}th,td{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--muted);font-weight:600;white-space:nowrap}
+.scroll{overflow-x:auto}small{color:var(--muted);font-size:12px}[hidden]{display:none!important}
+</style></head>
+<body>
+<h1>解約オファーの管理</h1>
+<p class="d">拡張の設定画面「解約する」で表示する継続オファーの内容と、集まった解約理由を確認できます。</p>
+
+<section>
+  <h2>接続</h2>
+  <div class="row" style="grid-template-columns:1fr 1fr">
+    <div><label for="server">サーバーURL</label><input id="server" type="text" value="https://catascope.luxroute.net"></div>
+    <div><label for="token">管理トークン（ADMIN_TOKEN）</label><input id="token" type="password" autocomplete="off"></div>
+  </div>
+  <small>トークンはこのページを開いている間だけ使い、保存しません。</small>
+  <div class="acts"><button id="load" type="button">読み込む</button><span id="msg"></span></div>
+</section>
+
+<section id="offerBox" hidden>
+  <h2>オファーの内容</h2>
+  <label class="chk"><input type="checkbox" id="enabled"> 解約しようとした人にオファーを表示する</label>
+  <div class="row">
+    <div><label for="percentOff">割引率（%）</label><input id="percentOff" type="number" min="1" max="100"></div>
+    <div><label for="duration">割引の適用期間</label><select id="duration"><option value="once">次回のお支払い1回分</option><option value="repeating">指定した月数のあいだ</option><option value="forever">契約中ずっと</option></select></div>
+    <div><label for="months">月数（「指定した月数」のとき）</label><input id="months" type="number" min="1" max="36"></div>
+  </div>
+  <small>年額プランで「次回1回分」を選ぶと、次の1年分が割引になります。割引率か期間を変えると、Stripe のクーポンを自動で作り直します（適用済みの割引は変わりません）。</small>
+  <label class="chk" style="margin-top:12px"><input type="checkbox" id="oncePerCustomer"> オファーの利用は1人1回まで</label>
+  <label for="title">見出し</label><input id="title" type="text" maxlength="80">
+  <label for="lines">説明文（1行ごとに1段落、最大6行）</label><textarea id="lines" rows="4"></textarea>
+  <p class="d" style="margin-top:10px">Stripe クーポンID：<code id="couponId">—</code></p>
+  <div class="acts"><button id="save" type="button">保存する</button><span id="saveMsg"></span></div>
+</section>
+
+<section id="logBox" hidden>
+  <h2>解約理由と結果（新しい順・最大500件）</h2>
+  <div class="kpi" id="kpi"></div>
+  <div class="scroll"><table><thead><tr><th>日時</th><th>結果</th><th>理由</th><th>詳細</th><th>プラン</th><th>メール</th><th>利用終了予定</th></tr></thead><tbody id="rows"></tbody></table></div>
+</section>
+
+<script>
+const $ = id => document.getElementById(id);
+const RESULT = { offer_applied: '割引で継続', cancel_scheduled: '解約予約', manual: '手動対応が必要' };
+const say = (el, text, ok) => { el.textContent = text; el.className = ok ? 'ok' : 'ng'; };
+const fmt = iso => iso ? new Date(iso).toLocaleString('ja-JP', { dateStyle: 'short', timeStyle: 'short' }) : '—';
+async function call(path, body) {
+  const r = await fetch($('server').value.trim().replace(/\/$/, '') + path, { method: body ? 'POST' : 'GET', headers: { 'x-admin-token': $('token').value, ...(body ? { 'content-type': 'application/json' } : {}) }, body: body ? JSON.stringify(body) : undefined, cache: 'no-store' });
+  if (r.status === 403) throw new Error('管理トークンが違います');
+  if (!r.ok) throw new Error('サーバーエラー (' + r.status + ')');
+  return r.json();
+}
+function fill(c) {
+  $('enabled').checked = !!c.enabled; $('oncePerCustomer').checked = !!c.oncePerCustomer;
+  $('percentOff').value = c.percentOff; $('duration').value = c.duration; $('months').value = c.months;
+  $('title').value = c.title || ''; $('lines').value = (c.lines || []).join('\n');
+  $('couponId').textContent = c.couponId || '未作成（保存時、またはオファーが最初に使われたときに作成）';
+}
+function cell(tr, text) { const td = document.createElement('td'); td.textContent = text; tr.appendChild(td); }
+function renderLog(rows) {
+  const n = k => rows.filter(r => r.result === k).length, kept = n('offer_applied'), total = rows.length;
+  const kpis = [['受付件数', total], ['割引で継続', kept], ['解約予約', n('cancel_scheduled')], ['手動対応', n('manual')], ['引き留め率', total ? Math.round(kept / total * 100) + '%' : '—']];
+  $('kpi').replaceChildren(...kpis.map(([l, v]) => { const d = document.createElement('div'), b = document.createElement('b'), s = document.createElement('span'); b.textContent = v; s.textContent = l; d.append(b, s); return d; }));
+  $('rows').replaceChildren(...rows.map(r => { const tr = document.createElement('tr'); for (const t of [fmt(r.at), RESULT[r.result] || r.result, r.reason || '', r.detail || '', r.plan || '', r.email || r.key || '', r.endsAt ? fmt(r.endsAt) : '—']) cell(tr, t); return tr; }));
+}
+$('load').addEventListener('click', async () => {
+  try {
+    const [c, log] = await Promise.all([call('/admin/cancel-offer'), call('/admin/cancellations')]);
+    fill(c); renderLog(log.rows || []); $('offerBox').hidden = $('logBox').hidden = false; say($('msg'), '読み込みました', true);
+  } catch (e) { say($('msg'), e.message, false); }
+});
+$('save').addEventListener('click', async () => {
+  try {
+    const c = await call('/admin/cancel-offer', { enabled: $('enabled').checked, oncePerCustomer: $('oncePerCustomer').checked, percentOff: Number($('percentOff').value), duration: $('duration').value, months: Number($('months').value), title: $('title').value, lines: $('lines').value.split('\n') });
+    fill(c); say($('saveMsg'), '保存しました', true);
+  } catch (e) { say($('saveMsg'), e.message, false); }
+});
+</script>
+</body></html>
