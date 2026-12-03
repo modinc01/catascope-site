@@ -103,12 +103,16 @@ $sendLicenseMail = function (array $lic, string $plan, ?string $to = null) use (
 プラン: {$plan}
 
 【セットアップ】
-1. 拡張をダウンロード: {$publicUrl}/catascope-extension-0.5.1.zip（解凍しておく）
+1. 拡張をダウンロード: {$publicUrl}/catascope-extension-0.6.3.zip（解凍しておく）
 2. Chrome で chrome://extensions を開き、右上「デベロッパーモード」をON
 3. 「パッケージ化されていない拡張機能を読み込む」で解凍したフォルダを選択
 4. 次のリンクを開くと、ライセンスキーが自動で設定されます
    {$publicUrl}/activate?key={$lic['key']}
    （手動で設定する場合: ツールバーの CataScope アイコン → 設定 → 「ライセンスキー」に上記キーを貼り付け）
+
+【ご契約の確認・解約】
+ツールバーの CataScope アイコン → 「ご契約・解約」→「契約を管理・解約する」からいつでも手続きできます。
+（拡張を入れていない場合は、このメールに「解約希望」とご返信ください）
 
 ご不明点は support@luxroute.net まで。
 株式会社ストックス";
@@ -297,6 +301,21 @@ try {
   }
   if ($path === '/admin/env-status' && $method === 'GET') { $admin(); $st = []; foreach (['PUBLIC_URL','SERPAPI_KEY','ADMIN_TOKEN','STRIPE_SECRET_KEY','STRIPE_WEBHOOK_SECRET','STRIPE_PRICE_STD_M','STRIPE_PRICE_STD_Y','STRIPE_PRICE_PRO_M','STRIPE_PRICE_PRO_Y','LICENSE_MAIL_FROM'] as $k) { $v = (string)env($k, ''); $st[$k] = ['set' => $v !== '', 'len' => strlen($v), 'prefix' => $v !== '' ? substr($v, 0, 3) : '']; } $st['envKeys'] = array_values(array_filter(array_keys($_ENV), fn($k) => !in_array($k, ['argv','argc']))); json($st); }
   if (preg_match('#^/admin/licenses/([A-Z0-9-]+)$#', $path, $m) && $method === 'POST') { $admin(); $r = updateLicense($m[1], body()); $r ? json($r) : json(['error' => 'not_found'], 404); }
+
+  // 契約の管理・解約（Stripe カスタマーポータル）。拡張の設定画面「契約を管理・解約する」から呼ばれる
+  // ※ Stripe ダッシュボードでカスタマーポータルを有効化しておくこと（設定 → Billing → カスタマーポータル）
+  if ($path === '/api/billing/portal' && $method === 'POST') {
+    [$lic] = $auth(null);
+    $secret = env('STRIPE_SECRET_KEY'); $cust = $lic['stripeCustomerId'] ?? null;
+    if (!$secret) json(['error' => 'stripe_not_configured'], 501);
+    if (!$cust) json(['error' => 'no_subscription'], 409);
+    $ch = curl_init('https://api.stripe.com/v1/billing_portal/sessions');
+    curl_setopt_array($ch, [CURLOPT_RETURNTRANSFER => true, CURLOPT_POST => true, CURLOPT_USERPWD => $secret . ':', CURLOPT_TIMEOUT => 20,
+      CURLOPT_POSTFIELDS => http_build_query(['customer' => $cust, 'return_url' => $publicUrl . '/', 'locale' => 'ja'])]);
+    $r = json_decode((string)curl_exec($ch), true) ?: []; curl_close($ch);
+    if (empty($r['url'])) { error_log('[billing portal] ' . ($r['error']['message'] ?? 'no response')); json(['error' => 'portal_failed'], 502); }
+    json(['url' => $r['url']]);
+  }
 
   if ($path === '/webhook/stripe' && $method === 'POST') {
     $secret = env('STRIPE_SECRET_KEY'); $whsec = env('STRIPE_WEBHOOK_SECRET');
