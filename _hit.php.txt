@@ -11,11 +11,17 @@ header('Cache-Control: no-store');
 $method = $_SERVER['REQUEST_METHOD'];
 if ($method === 'OPTIONS') { http_response_code(204); exit; }
 $file = DATA_DIR . '/hits.jsonl';
-$hdr = fn(string $n) => $_SERVER['HTTP_' . strtoupper(str_replace('-', '_', $n))] ?? '';
+$hdr = function (string $n): string {
+  if (function_exists('header_')) return (string)header_($n);
+  $k = 'HTTP_' . strtoupper(str_replace('-', '_', $n));
+  if (!empty($_SERVER[$k])) return (string)$_SERVER[$k];
+  if (function_exists('apache_request_headers')) { foreach (apache_request_headers() as $hk => $hv) if (strcasecmp($hk, $n) === 0) return (string)$hv; }
+  return '';
+};
 
 if ($method === 'GET' && isset($_GET['report'])) {
   $ok = env('ADMIN_TOKEN') && hash_equals((string)env('ADMIN_TOKEN'), (string)$hdr('x-admin-token'));
-  if (!$ok && $hdr('x-license-key') !== '') { $lic = findLicense((string)$hdr('x-license-key')); $ok = $lic && (($lic['plan'] ?? '') === 'admin'); }
+  if (!$ok && $hdr('x-license-key') !== '') { $lic = findLicense(strtoupper(trim((string)$hdr('x-license-key')))); $ok = $lic && (($lic['plan'] ?? '') === 'admin'); }
   if (!$ok) json(['error' => 'forbidden'], 403);
   $days = max(1, min(90, (int)($_GET['days'] ?? 7)));
   $since = time() - $days * 86400;
