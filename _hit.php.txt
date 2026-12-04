@@ -1,0 +1,60 @@
+<?php
+declare(strict_types=1);
+// 計測ビーコン: サイトの閲覧と流入元（utm・参照元）と CTA クリックを data/hits.jsonl に記録する。
+// 個人は特定しない（訪問者 ID は 日付＋IP＋UA を塩付きでハッシュした 16 桁。IP も UA も保存しない）。
+// 集計: GET /hit.php?report=1&days=7 （x-admin-token か admin プランのライセンスキー x-license-key が必要）
+$appDir = is_file(__DIR__ . '/app-path.php') ? require __DIR__ . '/app-path.php' : dirname(__DIR__) . '/app';
+require $appDir . '/bootstrap.php';
+header('Access-Control-Allow-Origin: *');
+header('Access-Control-Allow-Headers: content-type, x-license-key, x-admin-token');
+header('Cache-Control: no-store');
+$method = $_SERVER['REQUEST_METHOD'];
+if ($method === 'OPTIONS') { http_response_code(204); exit; }
+$file = DATA_DIR . '/hits.jsonl';
+$hdr = fn(string $n) => $_SERVER['HTTP_' . strtoupper(str_replace('-', '_', $n))] ?? '';
+
+if ($method === 'GET' && isset($_GET['report'])) {
+  $ok = env('ADMIN_TOKEN') && hash_equals((string)env('ADMIN_TOKEN'), (string)$hdr('x-admin-token'));
+  if (!$ok && $hdr('x-license-key') !== '') { $lic = findLicense((string)$hdr('x-license-key')); $ok = $lic && (($lic['plan'] ?? '') === 'admin'); }
+  if (!$ok) json(['error' => 'forbidden'], 403);
+  $days = max(1, min(90, (int)($_GET['days'] ?? 7)));
+  $since = time() - $days * 86400;
+  $agg = ['days' => $days, 'pv' => 0, 'events' => 0, 'uniques' => 0, 'byPath' => [], 'bySource' => [], 'byMedium' => [], 'byCampaign' => [], 'byRef' => [], 'byDay' => [], 'byDevice' => [], 'events_byName' => []];
+  $uniq = [];
+  foreach (is_file($file) ? (file($file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES) ?: []) : [] as $line) {
+    $r = json_decode($line, true);
+    if (!is_array($r) || (int)($r['ts'] ?? 0) < $since) continue;
+    $p = (string)($r['p'] ?? '');
+    if (str_starts_with($p, '/event/')) { $agg['events']++; $agg['events_byName'][$p] = ($agg['events_byName'][$p] ?? 0) + 1; continue; }
+    $agg['pv']++; $uniq[(string)($r['v'] ?? '')] = 1;
+    foreach (['byPath' => 'p', 'bySource' => 's', 'byMedium' => 'm', 'byCampaign' => 'c', 'byRef' => 'r', 'byDay' => 'd', 'byDevice' => 'dev'] as $k => $f) {
+      $v = (string)($r[$f] ?? ''); if ($v === '') $v = '(none)';
+      $agg[$k][$v] = ($agg[$k][$v] ?? 0) + 1;
+    }
+  }
+  $agg['uniques'] = count($uniq);
+  foreach (['byPath', 'bySource', 'byMedium', 'byCampaign', 'byRef', 'byDay', 'byDevice', 'events_byName'] as $k) { arsort($agg[$k]); $agg[$k] = array_slice($agg[$k], 0, 60, true); }
+  ksort($agg['byDay']);
+  json($agg);
+}
+if ($method !== 'POST') json(['error' => 'method'], 405);
+$raw = file_get_contents('php://input') ?: '';
+$b = json_decode($raw, true); if (!is_array($b)) $b = $_POST;
+$clean = fn($v, int $n) => mb_substr(preg_replace('/[\x00-\x1F\x7F]/u', '', (string)($v ?? '')) ?? '', 0, $n);
+$path = $clean($b['p'] ?? '', 120);
+if ($path === '' || $path[0] !== '/') json(['error' => 'invalid'], 400);
+$ua = $_SERVER['HTTP_USER_AGENT'] ?? '';
+if (preg_match('/bot|crawl|spider|slurp|facebookexternalhit|preview|headless|lighthouse|pingdom|uptime/i', $ua)) { http_response_code(204); exit; }
+$ref = $clean($b['r'] ?? '', 300);
+$refHost = $ref !== '' ? (string)(parse_url($ref, PHP_URL_HOST) ?: '') : '';
+$refHost = preg_replace('/^www\./', '', strtolower($refHost)) ?? '';
+if ($refHost === 'catascope.luxroute.net') $refHost = '';
+$day = gmdate('Y-m-d', time() + 9 * 3600);
+$salt = (string)(env('ADMIN_TOKEN') ?: 'catascope');
+$vid = substr(hash('sha256', $day . '|' . ($_SERVER['REMOTE_ADDR'] ?? '') . '|' . $ua . '|' . $salt), 0, 16);
+$dev = preg_match('/Mobile|Android|iPhone|iPad/i', $ua) ? 'mobile' : 'desktop';
+$rec = ['ts' => time(), 'd' => $day, 'p' => $path, 'r' => $refHost,
+  's' => strtolower($clean($b['s'] ?? '', 40)), 'm' => strtolower($clean($b['m'] ?? '', 40)), 'c' => $clean($b['c'] ?? '', 80),
+  'v' => $vid, 'dev' => $dev, 'lang' => substr($clean($_SERVER['HTTP_ACCEPT_LANGUAGE'] ?? '', 5), 0, 5)];
+file_put_contents($file, json_encode($rec, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES) . "\n", FILE_APPEND | LOCK_EX);
+http_response_code(204);
