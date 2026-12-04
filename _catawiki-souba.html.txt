@@ -132,6 +132,7 @@ footer a{color:var(--muted);text-decoration:none}
 <p>表示される相場は直近の落札からの目安で、落札価格や売れ行きを保証するものではありません。中古品は状態・付属品・時期で価格が大きく変わります。</p>
 
 <p>手数料の内訳（12.5%＋固定額）と、落札価格から円の手取りを出す計算ツールは「<a href="/catawiki-tesuryo.html">Catawiki 手数料の計算</a>」にまとめています。</p>
+<p>ブランド別の落札中央値と、モデル別の売れた割合の直近の数字は「<a href="/catawiki-report-2026-12.html">Catawiki 落札相場レポート</a>」で毎月更新しています。</p>
 <div class="cta">
 <p><strong>まずは手元の商品で試す</strong><br>商品名か型番を5つまで送ると、直近の Catawiki 落札相場を2営業日以内にPDFでお返しします。無料です。</p>
 <a class="btn" href="/diagnosis.html">Catawiki 相場の無料診断を申し込む</a>

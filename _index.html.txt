@@ -290,7 +290,7 @@ footer a{color:var(--muted);text-decoration:none}
     <div class="card"><span class="k">2</span><h3>売れた件数 ÷ 終了件数を見る</h3><p>Catawiki はリザーブ未達で売れ残るロットが多い市場です。到達率が低い品目は、落札額が高く見えても仕入れを慎重にします。</p></div>
     <div class="card"><span class="k">3</span><h3>手数料を引いた円で手取りを出す</h3><p>ユーロの落札額から出品者手数料を引き、その日の為替で円にします。CataScope はこの 3 つを、仕入れ先のページでボタン 1 つで表示します。</p></div>
   </div>
-  <p class="sans" style="margin-top:18px;font-size:13px;color:var(--muted)">詳しい見方は「<a href="/catawiki-souba.html">Catawiki 相場の調べ方：終了した落札価格を見る3つのポイント</a>」に、手数料と円の手取りの出し方は「<a href="/catawiki-tesuryo.html">Catawiki 手数料の計算</a>」にまとめています。手順は「<a href="https://note.com/zaiko_flash/n/n82ea74cf93d8" rel="noopener">Catawiki の相場は検索できない。過去の落札価格を調べる現実的な 3 つの方法</a>」（株式会社ストックスの note）にまとめています。</p>
+  <p class="sans" style="margin-top:18px;font-size:13px;color:var(--muted)">詳しい見方は「<a href="/catawiki-souba.html">Catawiki 相場の調べ方：終了した落札価格を見る3つのポイント</a>」に、手数料と円の手取りの出し方は「<a href="/catawiki-tesuryo.html">Catawiki 手数料の計算</a>」に、ブランド別・モデル別の直近の数字は「<a href="/catawiki-report-2026-12.html">Catawiki 落札相場レポート（毎月更新）</a>」にまとめています。手順は「<a href="https://note.com/zaiko_flash/n/n82ea74cf93d8" rel="noopener">Catawiki の相場は検索できない。過去の落札価格を調べる現実的な 3 つの方法</a>」（株式会社ストックスの note）にまとめています。</p>
 </div></section>
 
 <section id="faq"><div class="wrap">

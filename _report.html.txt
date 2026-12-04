@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<link rel="canonical" href="https://catascope.luxroute.net/catawiki-report-2026-12.html">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="index,follow">
+<title>Catawiki 落札相場レポート 2026年12月：ブランド別の落札中央値・売れた割合・高額落札 | CataScope</title>
+<meta name="description" content="Catawiki（カタウィキ）で直近30日に終了したブランドバッグ・時計・ジュエリー約2000件の落札データから、ブランド別の落札中央値、モデル別の売れた割合（リザーブ到達率）、高額落札トップ10、出品国の内訳をまとめました。毎月更新。">
+<meta property="og:type" content="article"><meta property="og:site_name" content="CataScope">
+<meta property="og:title" content="Catawiki 落札相場レポート 2026年12月：ブランド別の落札中央値・売れた割合・高額落札">
+<meta property="og:description" content="直近30日の Catawiki 落札データから、ブランド別中央値・モデル別の売れた割合・高額落札トップ10・出品国の内訳。毎月更新。">
+<meta property="og:url" content="https://catascope.luxroute.net/catawiki-report-2026-12.html"><meta property="og:image" content="https://modinc01.github.io/catascope-site/og.png"><meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="https://modinc01.github.io/catascope-site/icon48.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@400;500;600;700&family=Noto+Sans+JP:wght@400;500;700&display=swap">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#FFFFFF;--bg2:#F5F5F6;--card:#FFFFFF;--line:#D2D9E1;--ink:#111111;--muted:#565B60;
+  --green:#0033FF;--green-ink:#FFFFFF;--green-deep:#0026BF;--gold:#0033FF;--gold-soft:#E8EDFF;
+  --pos:#0B7A3B;--pos-soft:#E1F5E8;--neg:#C1272D;--neg-soft:#FBE3E4;--neu-soft:#F0F1F5;
+  --shadow:0 1px 2px rgba(0,0,0,.05),0 18px 40px rgba(0,51,255,.08);
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  color-scheme:dark;
+  --bg:#0F1220;--bg2:#171B2B;--card:#1B2033;--line:#2B3147;--ink:#ECEEF5;--muted:#A3A9BA;
+  --green:#6B86FF;--green-ink:#0A0F2A;--green-deep:#0B1650;--gold:#6B86FF;--gold-soft:#1E2A5E;
+  --pos:#5CCB8C;--pos-soft:#173425;--neg:#F08A8A;--neg-soft:#3F2224;--neu-soft:#262B3D;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 18px 40px rgba(0,0,0,.35);
+}}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;font-size:15px;line-height:1.9;-webkit-font-smoothing:antialiased;font-feature-settings:"palt"}
+h1,h2,h3{font-family:"Noto Serif JP","Hiragino Mincho ProN","Yu Mincho",serif;line-height:1.35;text-wrap:balance;margin:0}
+.sans,.eyebrow,.btn,.hd nav,footer,label,.field small,.notice,.points li b,input,select,textarea{font-family:"Noto Sans JP",-apple-system,"Hiragino Sans",sans-serif}
+a{color:var(--green)}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 26px;border-radius:6px;background:var(--green);color:var(--green-ink);font-weight:700;text-decoration:none;border:0;cursor:pointer;font-size:15px;white-space:nowrap}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--green);border:1px solid var(--green)}
+.btn[disabled]{opacity:.55;cursor:default;filter:none}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.eyebrow{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.logo{display:inline-flex;align-items:center;gap:9px;color:var(--ink);text-decoration:none;font-weight:800;font-size:18px;letter-spacing:.02em}
+.logo svg{width:24px;height:24px;color:var(--green)}
+/* header */
+.hd{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hd .wrap{display:flex;align-items:center;justify-content:space-between;height:60px;gap:16px}
+.hd nav{display:flex;gap:22px;font-size:13px}
+.hd nav a{color:var(--muted);text-decoration:none}
+.hd nav a:hover{color:var(--ink)}
+@media(max-width:760px){.hd nav{display:none}}
+/* page */
+.hero{padding-block:56px 32px}
+.hero h1{font-size:clamp(28px,4vw,44px);font-weight:600;letter-spacing:.01em}
+.hero h1 em{font-style:normal;color:var(--green)}
+.hero p.lead{font-size:16px;margin:20px 0 0;max-width:40em}
+.grid{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;align-items:start;padding-block:16px 72px}
+@media(max-width:860px){.grid{grid-template-columns:1fr;gap:28px}}
+.points{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+.points li{padding:16px 18px;border:1px solid var(--line);border-radius:8px;background:var(--bg2);font-size:14px;color:var(--muted)}
+.points li b{display:block;color:var(--ink);font-size:14px;margin-bottom:4px}
+.aside-note{font-size:13px;color:var(--muted);margin-top:18px}
+form{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:28px;box-shadow:var(--shadow)}
+@media(max-width:560px){form{padding:20px 16px}}
+.field{display:block;margin-bottom:18px}
+.field label,label.req{display:block;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:6px}
+.field label .r{color:var(--neg);font-weight:700;margin-left:4px;font-size:12px}
+.field small{display:block;color:var(--muted);font-size:12px;margin-top:4px}
+input[type=text],input[type=email],select,textarea{width:100%;font-size:15px;padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);line-height:1.5}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--gold-soft);border-color:var(--green)}
+textarea{min-height:96px;resize:vertical}
+.items{display:grid;gap:10px}
+.items .row{display:grid;grid-template-columns:2.2em 1fr;align-items:center;gap:8px}
+.items .row span{font-size:13px;color:var(--muted);text-align:right;font-variant-numeric:tabular-nums}
+.consent{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--muted);margin:22px 0 20px}
+.consent input{margin-top:5px;width:16px;height:16px;accent-color:var(--green)}
+.notice{display:none;margin-top:16px;padding:14px 16px;border-radius:8px;font-size:14px;line-height:1.7}
+.notice.ok{display:block;background:var(--pos-soft);color:var(--pos);border:1px solid color-mix(in srgb,var(--pos) 35%,transparent)}
+.notice.ng{display:block;background:var(--neg-soft);color:var(--neg);border:1px solid color-mix(in srgb,var(--neg) 35%,transparent)}
+.submit-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.submit-row small{color:var(--muted);font-size:12px}
+footer{padding-block:28px;font-size:12px;color:var(--muted);border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer nav{display:flex;gap:16px;flex-wrap:wrap}
+footer a{color:var(--muted);text-decoration:none}
+</style>
+<style>
+.article h2{font-size:clamp(20px,2.6vw,26px);margin:40px 0 12px;font-weight:600}.article h3{font-size:17px;margin:22px 0 8px;font-weight:600}
+.kpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin:18px 0}.kpi .k{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;box-shadow:var(--shadow)}.kpi small{display:block;color:var(--muted);font-size:12px;margin-bottom:4px}.kpi b{font-size:24px;font-family:"Noto Sans JP",sans-serif}
+table.r{width:100%;border-collapse:collapse;font-family:"Noto Sans JP",sans-serif;font-size:14px;margin:12px 0}table.r th,table.r td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}table.r th{color:var(--muted);font-size:12px;font-weight:600}table.r td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar{display:inline-block;width:90px;height:8px;background:var(--neu-soft);border-radius:4px;vertical-align:middle;margin-left:8px;overflow:hidden}.bar i{display:block;height:100%;background:var(--green)}
+.note{font-size:12px;color:var(--muted);line-height:1.7}.cta{margin:40px 0 10px;padding:26px;border:1px solid var(--line);border-radius:14px;background:var(--bg2)}.cta p{margin:0 0 14px}
+.tag{display:inline-block;padding:2px 8px;border-radius:999px;font-size:11px;font-family:"Noto Sans JP",sans-serif;background:var(--pos-soft);color:var(--pos)}.tag.lo{background:var(--neg-soft);color:var(--neg)}
+@media(max-width:640px){table.r{font-size:12px}.bar{width:50px}}
+</style>
+<script type="application/ld+json">[{"@context":"https://schema.org","@type":"Article","headline":"Catawiki 落札相場レポート 2026年12月：ブランド別の落札中央値・売れた割合・高額落札","datePublished":"2026-12-04","dateModified":"2026-12-04","inLanguage":"ja","mainEntityOfPage":"https://catascope.luxroute.net/catawiki-report-2026-12.html","image":"https://modinc01.github.io/catascope-site/og.png","author":{"@type":"Organization","name":"CataScope","url":"https://catascope.luxroute.net/"},"publisher":{"@type":"Organization","name":"株式会社ストックス","url":"https://stox.luxroute.net/","logo":{"@type":"ImageObject","url":"https://modinc01.github.io/catascope-site/icon48.png"}}},{"@context":"https://schema.org","@type":"Dataset","name":"Catawiki 落札相場レポート 2026年12月","description":"Catawiki で直近30日に終了したブランド品ロットの落札データの集計（ブランド別中央値、モデル別売れた割合、出品国）","url":"https://catascope.luxroute.net/catawiki-report-2026-12.html","temporalCoverage":"2026-11-04/2026-12-04","creator":{"@type":"Organization","name":"CataScope"},"license":"https://catascope.luxroute.net/terms.html"}]</script>
+</head>
+<body>
+<header class="hd"><div class="wrap">
+  <a class="logo" href="/"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="2.6" fill="currentColor"/><path d="M12 1.5v4M12 18.5v4M1.5 12h4M18.5 12h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>CataScope</a>
+  <nav><a href="/#how">使い方</a><a href="/#card">結果画面</a><a href="/#pricing">料金</a><a href="/#faq">よくある質問</a></nav>
+  <a class="btn ghost" href="/" style="padding:10px 18px;font-size:13px">トップへ戻る</a>
+</div></header>
+<main class="wrap article">
+<section class="hero">
+<div class="eyebrow">Catawiki 落札相場レポート · 毎月更新</div>
+<h1>Catawiki 落札相場レポート 2026年12月：ブランド別の落札中央値と、売れた割合</h1>
+<p>Catawiki（カタウィキ）で直近 30 日に終了したブランドバッグ・時計・ジュエリーのロットを、CataScope の落札データベースから集計しました。出品中の価格ではなく、実際に落ちた価格と、リザーブに届かず終了した履歴の両方を見ています。仕入れ前の相場の目安としてお使いください。</p>
+<div class="kpi">
+<div class="k"><small>集計対象（終了ロット）</small><b>2,011 件</b></div>
+<div class="k"><small>うち落札（売れた）</small><b>1,806 件</b></div>
+<div class="k"><small>集計期間</small><b>直近 30 日</b></div>
+<div class="k"><small>更新日</small><b>2026-12-04</b></div>
+</div>
+<p class="note">対象は CataScope の DB に入っている主要ブランド（バッグ・時計・ジュエリー中心）の終了ロットで、Catawiki の全出品ではありません。ブランド単位の数字は「直近に売れた最大 100 件」で見ているため、売れた割合はモデル単位の表で確認してください。</p>
+</section>
+
+<h2>モデル別：売れた割合（リザーブ到達率）と落札中央値</h2>
+<p>同じブランドでも、モデルによって「売れる割合」は大きく違います。売れた件数 ÷ 終了件数が低いモデルは、落札額が高く見えても売れ残りが多いことを意味します。</p>
+<table class="r"><thead><tr><th>モデル</th><th class="n">終了</th><th class="n">売れた</th><th>売れた割合</th><th class="n">落札中央値</th><th class="n">最高</th><th class="n">日本の出品者</th></tr></thead><tbody>
+<tr><td>ティファニー リターン・トゥ・ティファニー <span class="tag">売れやすい</span></td><td class="n">22</td><td class="n">21</td><td>95%<span class="bar"><i style="width:95%"></i></span></td><td class="n">€120</td><td class="n">€382</td><td class="n">8</td></tr>
+<tr><td>ブルガリ B.zero1 <span class="tag">売れやすい</span></td><td class="n">19</td><td class="n">18</td><td>95%<span class="bar"><i style="width:95%"></i></span></td><td class="n">€276</td><td class="n">€900</td><td class="n">1</td></tr>
+<tr><td>オメガ シーマスター <span class="tag">売れやすい</span></td><td class="n">34</td><td class="n">29</td><td>85%<span class="bar"><i style="width:85%"></i></span></td><td class="n">€550</td><td class="n">€1,100</td><td class="n">6</td></tr>
+<tr><td>ルイ・ヴィトン ポシェット・アクセソワール <span class="tag">売れやすい</span></td><td class="n">22</td><td class="n">18</td><td>82%<span class="bar"><i style="width:82%"></i></span></td><td class="n">€266</td><td class="n">€1,080</td><td class="n">17</td></tr>
+<tr><td>ルイ・ヴィトン スピーディ</td><td class="n">37</td><td class="n">22</td><td>59%<span class="bar"><i style="width:59%"></i></span></td><td class="n">€291</td><td class="n">€680</td><td class="n">22</td></tr>
+<tr><td>ルイ・ヴィトン アルマ</td><td class="n">28</td><td class="n">16</td><td>57%<span class="bar"><i style="width:57%"></i></span></td><td class="n">€353</td><td class="n">€500</td><td class="n">15</td></tr>
+<tr><td>シャネル マトラッセ</td><td class="n">14</td><td class="n">8</td><td>57%<span class="bar"><i style="width:57%"></i></span></td><td class="n">€775</td><td class="n">€2,613</td><td class="n">9</td></tr>
+<tr><td>グランドセイコー</td><td class="n">99</td><td class="n">51</td><td>52%<span class="bar"><i style="width:52%"></i></span></td><td class="n">€670</td><td class="n">€3,900</td><td class="n">78</td></tr>
+<tr><td>プラダ サフィアーノ</td><td class="n">20</td><td class="n">9</td><td>45%<span class="bar"><i style="width:45%"></i></span></td><td class="n">€147</td><td class="n">€310</td><td class="n">7</td></tr>
+<tr><td>カルティエ タンク</td><td class="n">44</td><td class="n">19</td><td>43%<span class="bar"><i style="width:43%"></i></span></td><td class="n">€1,850</td><td class="n">€2,100</td><td class="n">4</td></tr>
+<tr><td>カルティエ サントス</td><td class="n">31</td><td class="n">13</td><td>42%<span class="bar"><i style="width:42%"></i></span></td><td class="n">€2,650</td><td class="n">€9,501</td><td class="n">6</td></tr>
+<tr><td>ロレックス デイトジャスト</td><td class="n">100</td><td class="n">41</td><td>41%<span class="bar"><i style="width:41%"></i></span></td><td class="n">€4,200</td><td class="n">€8,590</td><td class="n">4</td></tr>
+<tr><td>ロレックス オイスターパーペチュアル</td><td class="n">100</td><td class="n">40</td><td>40%<span class="bar"><i style="width:40%"></i></span></td><td class="n">€2,495</td><td class="n">€10,300</td><td class="n">15</td></tr>
+<tr><td>ロレックス サブマリーナ <span class="tag lo">売れ残り多め</span></td><td class="n">24</td><td class="n">7</td><td>29%<span class="bar"><i style="width:29%"></i></span></td><td class="n">€8,850</td><td class="n">€10,630</td><td class="n">0</td></tr>
+<tr><td>ディオール レディ <span class="tag lo">売れ残り多め</span></td><td class="n">100</td><td class="n">28</td><td>28%<span class="bar"><i style="width:28%"></i></span></td><td class="n">€710</td><td class="n">€2,650</td><td class="n">12</td></tr>
+<tr><td>セリーヌ トリオンフ <span class="tag lo">売れ残り多め</span></td><td class="n">22</td><td class="n">6</td><td>27%<span class="bar"><i style="width:27%"></i></span></td><td class="n">€57</td><td class="n">€150</td><td class="n">7</td></tr>
+<tr><td>ルイ・ヴィトン ネヴァーフル <span class="tag lo">売れ残り多め</span></td><td class="n">13</td><td class="n">3</td><td>23%<span class="bar"><i style="width:23%"></i></span></td><td class="n">€427</td><td class="n">€472</td><td class="n">5</td></tr>
+<tr><td>ヴァン クリーフ アルハンブラ <span class="tag lo">売れ残り多め</span></td><td class="n">48</td><td class="n">11</td><td>23%<span class="bar"><i style="width:23%"></i></span></td><td class="n">€320</td><td class="n">€3,488</td><td class="n">18</td></tr>
+<tr><td>エルメス ケリー <span class="tag lo">売れ残り多め</span></td><td class="n">14</td><td class="n">3</td><td>21%<span class="bar"><i style="width:21%"></i></span></td><td class="n">€240</td><td class="n">€300</td><td class="n">4</td></tr>
+<tr><td>シャネル ボーイ <span class="tag lo">売れ残り多め</span></td><td class="n">26</td><td class="n">5</td><td>19%<span class="bar"><i style="width:19%"></i></span></td><td class="n">€1,300</td><td class="n">€4,900</td><td class="n">4</td></tr>
+<tr><td>グッチ マーモント <span class="tag lo">売れ残り多め</span></td><td class="n">12</td><td class="n">2</td><td>17%<span class="bar"><i style="width:17%"></i></span></td><td class="n">€188</td><td class="n">€205</td><td class="n">5</td></tr>
+<tr><td>シャネル クラシックフラップ <span class="tag lo">売れ残り多め</span></td><td class="n">34</td><td class="n">5</td><td>15%<span class="bar"><i style="width:15%"></i></span></td><td class="n">€2,250</td><td class="n">€4,200</td><td class="n">6</td></tr>
+<tr><td>タグ・ホイヤー カレラ <span class="tag lo">売れ残り多め</span></td><td class="n">88</td><td class="n">11</td><td>13%<span class="bar"><i style="width:13%"></i></span></td><td class="n">€1,400</td><td class="n">€2,842</td><td class="n">41</td></tr>
+<tr><td>エルメス バーキン <span class="tag lo">売れ残り多め</span></td><td class="n">18</td><td class="n">0</td><td>0%<span class="bar"><i style="width:2%"></i></span></td><td class="n">—</td><td class="n">—</td><td class="n">0</td></tr>
+</tbody></table>
+<h3>この表の読み方</h3>
+<ul>
+<li><strong>ティファニー リターン・トゥ・ティファニー</strong> は終了 22 件中 21 件が落札（95%）。中央値 €120。出せば落ちやすいモデルです。</li>
+<li><strong>ブルガリ B.zero1</strong> は終了 19 件中 18 件が落札（95%）。中央値 €276。出せば落ちやすいモデルです。</li>
+<li><strong>オメガ シーマスター</strong> は終了 34 件中 29 件が落札（85%）。中央値 €550。出せば落ちやすいモデルです。</li>
+<li><strong>ルイ・ヴィトン ポシェット・アクセソワール</strong> は終了 22 件中 18 件が落札（82%）。中央値 €266。出せば落ちやすいモデルです。</li>
+<li><strong>ロレックス サブマリーナ</strong> は終了 24 件中 7 件（29%）。落札中央値 €8,850 は高く見えますが、リザーブに届かず終わるロットが多いモデルです。</li>
+<li><strong>ディオール レディ</strong> は終了 100 件中 28 件（28%）。落札中央値 €710 は高く見えますが、リザーブに届かず終わるロットが多いモデルです。日本からの出品が 12 件あり、競合も多い状態です。</li>
+<li><strong>セリーヌ トリオンフ</strong> は終了 22 件中 6 件（27%）。落札中央値 €57 は高く見えますが、リザーブに届かず終わるロットが多いモデルです。</li>
+<li><strong>ヴァン クリーフ アルハンブラ</strong> は終了 48 件中 11 件（23%）。落札中央値 €320 は高く見えますが、リザーブに届かず終わるロットが多いモデルです。日本からの出品が 18 件あり、競合も多い状態です。</li>
+</ul>
+
+<h2>ブランド別：直近に売れた価格の中央値</h2>
+<p>各ブランドで直近に落札された最大 100 件の中央値です。ブランド全体の「価格帯」を見る目安で、モデルやコンディションで大きく変わります。</p>
+<table class="r"><thead><tr><th>ブランド</th><th class="n">集計件数</th><th class="n">落札中央値</th><th class="n">最高</th><th class="n">日本の出品者</th></tr></thead><tbody>
+<tr><td>Rolex</td><td class="n">100</td><td class="n">€3,500</td><td class="n">€19,000</td><td class="n">10</td></tr>
+<tr><td>Grand Seiko</td><td class="n">51</td><td class="n">€670</td><td class="n">€3,900</td><td class="n">78</td></tr>
+<tr><td>Chanel</td><td class="n">66</td><td class="n">€441</td><td class="n">€6,300</td><td class="n">33</td></tr>
+<tr><td>Omega</td><td class="n">100</td><td class="n">€361</td><td class="n">€2,160</td><td class="n">40</td></tr>
+<tr><td>Bulgari</td><td class="n">100</td><td class="n">€324</td><td class="n">€7,100</td><td class="n">12</td></tr>
+<tr><td>TAG Heuer</td><td class="n">100</td><td class="n">€241</td><td class="n">€2,051</td><td class="n">49</td></tr>
+<tr><td>Louis Vuitton</td><td class="n">100</td><td class="n">€200</td><td class="n">€2,311</td><td class="n">70</td></tr>
+<tr><td>Cartier</td><td class="n">100</td><td class="n">€185</td><td class="n">€6,502</td><td class="n">9</td></tr>
+<tr><td>Tiffany</td><td class="n">100</td><td class="n">€164</td><td class="n">€10,349</td><td class="n">37</td></tr>
+<tr><td>Prada</td><td class="n">100</td><td class="n">€160</td><td class="n">€660</td><td class="n">51</td></tr>
+<tr><td>Longines</td><td class="n">100</td><td class="n">€160</td><td class="n">€1,350</td><td class="n">61</td></tr>
+<tr><td>Saint Laurent</td><td class="n">100</td><td class="n">€158</td><td class="n">€1,650</td><td class="n">29</td></tr>
+<tr><td>Bottega Veneta</td><td class="n">71</td><td class="n">€153</td><td class="n">€800</td><td class="n">47</td></tr>
+<tr><td>Fendi</td><td class="n">100</td><td class="n">€149</td><td class="n">€1,000</td><td class="n">49</td></tr>
+<tr><td>Balenciaga</td><td class="n">95</td><td class="n">€130</td><td class="n">€1,549</td><td class="n">24</td></tr>
+<tr><td>Dior</td><td class="n">100</td><td class="n">€123</td><td class="n">€2,200</td><td class="n">20</td></tr>
+<tr><td>Loewe</td><td class="n">100</td><td class="n">€107</td><td class="n">€1,600</td><td class="n">63</td></tr>
+<tr><td>Seiko</td><td class="n">100</td><td class="n">€95</td><td class="n">€975</td><td class="n">60</td></tr>
+<tr><td>Gucci</td><td class="n">100</td><td class="n">€94</td><td class="n">€1,200</td><td class="n">84</td></tr>
+</tbody></table>
+
+<h2>高額落札トップ 10（直近 30 日）</h2>
+<table class="r"><thead><tr><th>#</th><th>ロット</th><th class="n">落札価格</th><th>出品国</th><th>終了日</th></tr></thead><tbody>
+<tr><td class="n">1</td><td>Rolex - Daytona 'Black Dial' - NEW - 116503 - Men - 2010-2020 </td><td class="n">€19,000</td><td>🇵🇹 ポルトガル</td><td>2026-11-21</td></tr>
+<tr><td class="n">2</td><td>Rolex - Daytona - 16523 - Men - 1980-1989 </td><td class="n">€17,500</td><td>🇵🇱 ポーランド</td><td>2026-11-25</td></tr>
+<tr><td class="n">3</td><td>Rolex - Daytona - No reserve price - 116523 - Men - 2010-2020 </td><td class="n">€16,000</td><td>🇵🇱 ポーランド</td><td>2026-11-15</td></tr>
+<tr><td class="n">4</td><td>Rolex - Daytona Zenith - 16523 - Men - 1990-1999 </td><td class="n">€14,990</td><td>🇵🇱 ポーランド</td><td>2026-11-14</td></tr>
+<tr><td class="n">5</td><td>Rolex - Submariner Date - No reserve price - 1680 - Men - 1970</td><td class="n">€10,630</td><td>🇫🇷 フランス</td><td>2026-11-15</td></tr>
+<tr><td class="n">6</td><td>Tiffany &amp; Co. - Ring Platinum -  1.28ct. tw.</td><td class="n">€10,349</td><td>🇭🇰 香港</td><td>2026-11-24</td></tr>
+<tr><td class="n">7</td><td>Rolex - Oyster Perpetual - 134300 - Unisex - 2026</td><td class="n">€10,300</td><td>🇵🇹 ポルトガル</td><td>2026-11-29</td></tr>
+<tr><td class="n">8</td><td>Rolex - GMT-Master II - 116710LN - Box &amp; Papers - Men - 2009</td><td class="n">€10,000</td><td>🇫🇷 フランス</td><td>2026-11-20</td></tr>
+<tr><td class="n">9</td><td>Rolex - Submariner Ref. 16610, SEL, Full Set - Men - 2003</td><td class="n">€9,100</td><td>🇪🇸 スペイン</td><td>2026-11-12</td></tr>
+<tr><td class="n">10</td><td>Rolex - Submariner Date - Ref. 16803 - Men - 1987</td><td class="n">€8,850</td><td>🇹🇷 トルコ</td><td>2026-11-19</td></tr>
+</tbody></table>
+
+<h2>出品国の内訳</h2>
+<p>集計した落札 1,806 件の出品者の国です。日本からの出品が最も多く、ブランド品では日本のセラーが主要な供給元になっていることが分かります。</p>
+<table class="r"><thead><tr><th>国</th><th class="n">落札件数</th><th>割合</th></tr></thead><tbody>
+<tr><td>🇯🇵 日本</td><td class="n">776</td><td>43%<span class="bar"><i style="width:100%"></i></span></td></tr>
+<tr><td>🇮🇹 イタリア</td><td class="n">330</td><td>18%<span class="bar"><i style="width:43%"></i></span></td></tr>
+<tr><td>🇳🇱 オランダ</td><td class="n">236</td><td>13%<span class="bar"><i style="width:30%"></i></span></td></tr>
+<tr><td>🇫🇷 フランス</td><td class="n">82</td><td>5%<span class="bar"><i style="width:11%"></i></span></td></tr>
+<tr><td>🇹🇷 トルコ</td><td class="n">77</td><td>4%<span class="bar"><i style="width:10%"></i></span></td></tr>
+<tr><td>🇪🇸 スペイン</td><td class="n">57</td><td>3%<span class="bar"><i style="width:7%"></i></span></td></tr>
+<tr><td>🇧🇪 ベルギー</td><td class="n">36</td><td>2%<span class="bar"><i style="width:5%"></i></span></td></tr>
+<tr><td>🇵🇱 ポーランド</td><td class="n">34</td><td>2%<span class="bar"><i style="width:4%"></i></span></td></tr>
+</tbody></table>
+
+<h2>仕入れ前にこの数字をどう使うか</h2>
+<ol>
+<li>手元の品と同じモデルの「売れた割合」を見る。30% を切るモデルは、落札額ではなく売れ残りのリスクで判断する。</li>
+<li>落札中央値から手数料（12.5%＋固定額）を引いて円にする。計算は「<a href="/catawiki-tesuryo.html">Catawiki 手数料の計算</a>」で 10 秒です。</li>
+<li>同じ型番・同じコンディションの直近の落札を 3〜5 件見て、中央値と最安を確認する。見方は「<a href="/catawiki-souba.html">Catawiki 相場の調べ方</a>」に。</li>
+</ol>
+
+<div class="cta">
+<p><strong>CataScope</strong> は、このレポートの元になった落札データベースを、ヤフオク・メルカリ・エコオクの商品ページからボタン 1 つで引ける Chrome 拡張です。型番一致・同じコンディションに絞った落札履歴と、手数料を引いた円の手取りが 30 秒で出ます。</p>
+<a class="btn" href="/">CataScope を見る（年額プランは 7 日間無料）</a>
+<a class="btn ghost" href="/diagnosis.html" style="margin-left:8px">手元の商品 5 点の相場を無料診断</a>
+</div>
+<p class="note">数値は CataScope が独自に収集・整理した公開落札情報の集計で、Catawiki の公式統計ではありません。集計対象は DB に入っているロットに限られ、全出品を網羅していません。相場は目安であり、落札価格や売れ行きを保証するものではありません。CataScope は Catawiki B.V. とは無関係のサードパーティツールです。</p>
+</main>
+<footer><div class="wrap">
+  <div>© 2026 株式会社ストックス · Catawiki B.V. とは無関係のサードパーティツールです</div>
+  <nav><a href="/">トップ</a><a href="/tokushoho.html">特定商取引法に基づく表記</a><a href="/privacy.html">プライバシーポリシー</a><a href="/terms.html">利用規約</a><a href="mailto:stox.japan@gmail.com">お問い合わせ</a></nav>
+</div></footer>
+<script>
+(function(){try{var q=new URLSearchParams(location.search);var base={r:document.referrer||'',s:q.get('utm_source')||'',m:q.get('utm_medium')||'',c:q.get('utm_campaign')||''};function send(p){var d=Object.assign({p:p},base);var s=JSON.stringify(d);if(navigator.sendBeacon){navigator.sendBeacon('/hit.php',new Blob([s],{type:'application/json'}))}else{fetch('/hit.php',{method:'POST',body:s,keepalive:true,headers:{'Content-Type':'application/json'}})}}
+send(location.pathname);
+document.addEventListener('click',function(e){var a=e.target&&e.target.closest?e.target.closest('a[href]'):null;if(!a)return;var h=a.getAttribute('href')||'';if(/buy\.stripe\.com|checkout/.test(h))send('/event/checkout:'+(a.textContent||'').trim().slice(0,30));else if(/\.zip(\?|$)/.test(h))send('/event/download-zip');else if(/^\/diagnosis\.html/.test(h))send('/event/to-diagnosis');else if(/^https?:\/\//.test(h)&&!/catascope\.luxroute\.net/.test(h))send('/event/out:'+(h.replace(/^https?:\/\//,'').split('/')[0]));},true);
+}catch(e){}})();
+</script>
+</body>
+</html>
