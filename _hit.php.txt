@@ -21,8 +21,9 @@ $hdr = function (string $n): string {
 
 if ($method === 'GET' && isset($_GET['report'])) {
   $ok = env('ADMIN_TOKEN') && hash_equals((string)env('ADMIN_TOKEN'), (string)$hdr('x-admin-token'));
+  $lic = null;
   if (!$ok && $hdr('x-license-key') !== '') { $lic = findLicense(strtoupper(trim((string)$hdr('x-license-key')))); $ok = $lic && (($lic['plan'] ?? '') === 'admin'); }
-  if (!$ok) json(['error' => 'forbidden'], 403);
+  if (!$ok) json(['error' => 'forbidden', 'hasKeyHeader' => $hdr('x-license-key') !== '', 'licenseFound' => !empty($lic), 'plan' => $lic['plan'] ?? null], 403);
   $days = max(1, min(90, (int)($_GET['days'] ?? 7)));
   $since = time() - $days * 86400;
   $agg = ['days' => $days, 'pv' => 0, 'events' => 0, 'uniques' => 0, 'byPath' => [], 'bySource' => [], 'byMedium' => [], 'byCampaign' => [], 'byRef' => [], 'byDay' => [], 'byDevice' => [], 'events_byName' => []];
